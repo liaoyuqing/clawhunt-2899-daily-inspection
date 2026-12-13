@@ -1,0 +1,13 @@
+== #2899 functional smoke | 6 links ==
+target : local interface stub (S2-CRM mock)
+budget : each link <= 3000 ms
+
+[F01] login                PASS  http=200     2.3 ms  token=stub-6ade..., role=inspector
+[F02] member search        PASS  http=200     1.7 ms  total=3 first=虚构会员企业01
+[F03] activity sign-up     PASS  http=200/409     2.8 ms  seats_left=41, repeat=duplicate_registration
+[F04] opportunity stage    PASS  http=200/200/200 + 409    19.4 ms  history=3, reopen_blocked=terminal_state
+[F05] miniapp home         PASS  http=200     1.0 ms  modules=5 活动预告,会员服务,资源对接,政策速递,我的
+[F06] dashboard summary    PASS  http=200    26.9 ms  cards=6
+
+summary: 6/6 PASS
+RESULT: PASS

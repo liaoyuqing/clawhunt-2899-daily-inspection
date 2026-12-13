@@ -1,0 +1,52 @@
+== #2899 daily inspection | 5 read-only SELECT on PostgreSQL 16 ==
+db version : PostgreSQL 16.16
+schema     : s2899r1
+session    : READ ONLY (any write would raise ReadOnlySqlTransaction)
+stat day   : 2026-12-13 (D-1 = 2026-12-12)
+files      : 5
+
+[Q1] q1_member_credit_code.sql
+     rule: SELECT/WITH | no write keyword | deleted_at filter | single statement
+     stat_date   new_companies  missing_code  invalid_code
+     ----------  -------------  ------------  ------------
+     2026-12-12  8              3             1
+     rows=1  status=OK
+
+[Q2] q2_contact_phone.sql
+     rule: SELECT/WITH | no write keyword | deleted_at filter | single statement
+     stat_date   contacts_total  phone_missing  phone_invalid
+     ----------  --------------  -------------  -------------
+     2026-12-12  49              0              2
+     rows=1  status=OK
+
+[Q3] q3_duplicate_contacts.sql
+     rule: SELECT/WITH | no write keyword | deleted_at filter | single statement
+     dup_groups  dup_contact_rows  redundant_rows
+     ----------  ----------------  --------------
+     1           3                 2
+     rows=1  status=OK
+
+[Q4] q4_soft_delete_delta.sql
+     rule: SELECT/WITH | no write keyword | deleted_at filter | single statement
+     entity            deleted_2d_ago  deleted_yesterday  delta_pct  flag
+     ----------------  --------------  -----------------  ---------  ----
+     contacts          5               5                  0.0        ok
+     feedback          7               8                  14.3       ok
+     member_companies  3               3                  0.0        ok
+     opportunities     7               6                  -14.3      ok
+     TOTAL             22              22                 0.0        ok
+     rows=5  status=OK
+
+[Q5] q5_feedback_issue.sql
+     rule: SELECT/WITH | no write keyword | deleted_at filter | single statement
+     metric                  value  unit
+     ----------------------  -----  -------
+     feedback_new_yesterday  7      rows
+     feedback_new_2d_ago     6      rows
+     feedback_unclassified   4      rows
+     issue_overdue_p0_p1     1      tickets
+     issue_close_rate_7d     85.0   percent
+     rows=5  status=OK
+
+summary: 5 files, 0 failure(s)
+RESULT: PASS

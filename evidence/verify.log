@@ -1,0 +1,19 @@
+== #2899 inspection pack | document assertions ==
+checklist : docs/inspection-checklist.md
+table     : docs/inspection-checklist.csv
+record    : docs/sample-record.md
+
+[C1] checklist item count >= 20                     PASS  items=22
+[C2] every item has source / range / action         PASS  checked 22 items
+[C3] four categories F/D/P/Q present                PASS  found=DFPQ
+[C4] thresholds P95/5xx/disk stated                 PASS  P95 < 800 ms, 5xx < 1%, disk < 75%
+[C5] 5 read-only SELECT files                       PASS  files=5 bad=none
+[C6] CSV item set equals Markdown item set          PASS  csv=22 md=22 diff=none
+[C7] sample record rows == checklist items          PASS  rows=22 items=22
+[C8] every row has result + evidence                PASS  no_result=none no_evidence=none
+[C9] abnormal rows cite ISSUE ticket                PASS  abnormal=4 no_ticket=none
+[C10] P0..P3 defined + ticket id format              PASS  levels=P0-P3
+[C11] one round stays under 30 minutes               PASS  budget=28.5 min
+
+checks: 11, failure(s): 0
+RESULT: PASS
